@@ -44,7 +44,3 @@ export PATH
 export EDITOR=nvim
 export VISUAL=nvim
 
-# MihonQT Tracker API Client IDs
-export ANILIST_CLIENT_ID="57104"
-export MAL_CLIENT_ID="926a6ef9fccfc893c8870ff8a667681d"
-
