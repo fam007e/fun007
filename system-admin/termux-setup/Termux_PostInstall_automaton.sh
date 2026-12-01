@@ -71,7 +71,7 @@ usage() {
     cat <<'EOF_USAGE'
 Usage: bash Termux_PostInstall_automaton.sh [options]
 
-  --no-fonts   Skip Nerd Font download (bundled Meslo is still installed)
+  --no-fonts   Skip Nerd Font download (fonts bundled in the repo are still installed)
   --no-java    Skip OpenJDK
   --no-ssh     Skip SSH key setup (repo is cloned over HTTPS)
   --yes, -y    Accept defaults for every prompt (unattended)
@@ -542,7 +542,9 @@ download_font() {
 
 choose_termux_font() {
     local candidates=() choice
-    mapfile -t candidates < <(find "$FONT_DIR" -type f -iname '*NerdFontMono-Regular.ttf' 2>/dev/null | sort)
+    # Your own patched fonts come first so they are the default choice.
+    mapfile -t candidates < <(find "$FONT_DIR/patched" -type f -iname '*Regular.ttf' 2>/dev/null | sort)
+    mapfile -t -O "${#candidates[@]}" candidates < <(find "$FONT_DIR" -type f -iname '*NerdFontMono-Regular.ttf' -not -path "$FONT_DIR/patched/*" 2>/dev/null | sort)
     ((${#candidates[@]})) || mapfile -t candidates < <(find "$FONT_DIR" -type f -iname '*NerdFont*-Regular.ttf' 2>/dev/null | sort)
     ((${#candidates[@]})) || mapfile -t candidates < <(find "$FONT_DIR" -type f -iname '*.ttf' 2>/dev/null | sort)
 
@@ -580,8 +582,16 @@ phase6_fonts() {
     banner "Phase 6: Nerd Fonts"
     mkdir -p "$FONT_DIR" "$HOME/tmp"
 
-    # Bundled offline fallback that always works.
-    install_file "$DOT_DIR/MesloLGSNerdFontMono-Regular.ttf" "$FONT_DIR/Meslo/MesloLGSNerdFontMono-Regular.ttf"
+    # Fonts bundled in the repo (offline-safe): patched-fonts/ and the legacy Meslo file.
+    local f
+    if [[ -d "$DOT_DIR/patched-fonts" ]]; then
+        while IFS= read -r f; do
+            install_file "$f" "$FONT_DIR/patched/$(basename "$f")"
+        done < <(find "$DOT_DIR/patched-fonts" -maxdepth 1 -type f \( -iname '*.ttf' -o -iname '*.otf' \) | sort)
+    fi
+    if [[ -f "$DOT_DIR/MesloLGSNerdFontMono-Regular.ttf" ]]; then
+        install_file "$DOT_DIR/MesloLGSNerdFontMono-Regular.ttf" "$FONT_DIR/Meslo/MesloLGSNerdFontMono-Regular.ttf"
+    fi
 
     if $OPT_FONTS; then
         local selected=() selection sel

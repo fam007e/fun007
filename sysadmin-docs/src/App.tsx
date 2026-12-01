@@ -55,17 +55,17 @@ const termuxPhases = [
   {
     title: "Environment Initialization",
     description: "Setting up storage access and core package managers.",
-    details: ["termux-setup-storage validation", "pkg/apt repository synchronization"]
+    details: ["Non-interactive pkg/apt upgrade", "root, x11 and tur repositories"]
   },
   {
     title: "Toolchain Deployment",
     description: "Automated installation of CLI tools and compilers.",
-    details: ["Python/Node/Go environment setup", "Nerd Font & Powerline integration"]
+    details: ["Python, OpenJDK, fzf, neovim, android-tools", "Nerd Font download + bundled patched fonts"]
   },
   {
-    title: "Post-Install Hardening",
-    description: "Configuring security defaults and dotfile symlinks.",
-    details: ["Automatic SSH hardening", "fun007 repo cloning & symlinking"]
+    title: "Identity & Dotfiles",
+    description: "Git identity, SSH key, and configuration deployment.",
+    details: ["Ed25519 key + GitHub verification (HTTPS clone fallback)", "fun007 clone; configs copied with .bak backups"]
   }
 ];
 
@@ -257,16 +257,17 @@ dd if=/dev/zero of=/mnt/swap/swapfile bs=1M ...`}
                 <Monitor size={20} className="text-lime" />
                 <div>
                   <strong>Pedagogical Insight: Mobile Persistence</strong>
-                  <p>Termux setup requires careful handling of Android's scoped storage. The automaton ensures proper symlinking to internal storage so dotfiles remain accessible and persistent.</p>
+                  <p>The automaton is idempotent: re-running it skips finished work, and any config it replaces is first saved as <code>.bak.&lt;timestamp&gt;</code>. Run it with <code>--yes</code> for unattended installs.</p>
                 </div>
               </div>
               <CodeBlock 
                 filename="Termux_PostInstall_automaton.sh"
                 language="bash"
-                code={`# Initialize core environment
-termux-setup-storage
-pkg update && pkg upgrade -y
-pkg install zsh curl git ...`}
+                code={`# Update without interactive config prompts
+pkg update && apt-get -y full-upgrade
+pkg install git openssh curl jq ...
+# Ed25519 key, verified against GitHub
+ssh-keygen -t ed25519 -a 100 -f ~/.ssh/id_ed25519`}
                 philosophy="The automaton bridges the gap between a mobile shell and a full Linux environment with zero user friction."
               />
             </div>
