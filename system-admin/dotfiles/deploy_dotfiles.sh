@@ -10,7 +10,7 @@
 #
 # What it does:
 #   1. Symlinks every config below into $HOME / $XDG_CONFIG_HOME
-#   2. Copies the Meslo Nerd Font into ~/.local/share/fonts
+#   2. Copies the Meslo Nerd Font and patched-fonts/ into ~/.local/share/fonts
 #   3. Installs local.zsh (chmod 600) from the template on first run
 #   4. Optionally clones kickstart.nvim and fam007e/DWM (kept in their own
 #      repos) and seeds their configs if missing
@@ -113,6 +113,13 @@ link "$DOT/kdeglobals"             "$HOME/.config/kdeglobals"           file
 if [[ -f "$DOT/MesloLGSNerdFontMono-Regular.ttf" ]]; then
     copy "$DOT/MesloLGSNerdFontMono-Regular.ttf" \
          "$HOME/.local/share/fonts/MesloLGSNerdFontMono-Regular.ttf"
+fi
+if [[ -d "$DOT/patched-fonts" ]]; then
+    for f in "$DOT"/patched-fonts/*.ttf "$DOT"/patched-fonts/*.otf; do
+        [[ -f "$f" ]] || continue
+        copy "$f" "$HOME/.local/share/fonts/patched/$(basename "$f")"
+    done
+    if ! $DRY_RUN && command -v fc-cache >/dev/null 2>&1; then fc-cache -f "$HOME/.local/share/fonts" || true; fi
 fi
 
 # --- 5. First-run secrets template (zsh local.zsh) -----------------------------

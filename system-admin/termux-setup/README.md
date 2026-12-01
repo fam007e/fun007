@@ -1,54 +1,46 @@
-# Termux Post-Install Automation Script
+# Termux Post-Install Automaton
 
-This script automates the setup of a Termux environment, including GitHub SSH key configuration, installation of essential dependencies, font management, and final customizations.
-
-## Features
-
-- **GitHub SSH Key Setup:**
-  - Prompts for GitHub email address.
-  - Allows selection of SSH key type (Ed25519 or RSA).
-  - Option to use a passphrase for the SSH key.
-
-- **Dependency Installation:**
-  - Installs various Termux repositories and essential packages like `bash-completion`, `git`, `curl`, `wget`, `tmux`, `neovim`, and more.
-  - Clones and installs [fzf](https://github.com/junegunn/fzf) and [fastfetch](https://github.com/fastfetch-cli/fastfetch).
-
-- **Font Management:**
-  - Allows the user to select and install Nerd Fonts from a predefined list.
-  - Provides a menu to choose the default font for Termux from installed fonts.
-
-- **Final Customizations:**
-  - Copies custom configuration files for Bash, Starship prompt, Nano editor, and Termux color scheme.
-  - Sets up a fastfetch configuration for system information display.
+`Termux_PostInstall_automaton.sh` turns a fresh Termux install into the fun007 environment. It is idempotent: re-running skips completed work, and every file it replaces is first saved as `<file>.bak.<timestamp>`.
 
 ## Usage
 
-1. **Run the script:**
-   - Execute the script in Termux after installation. It will guide you through each step, including GitHub SSH key setup and font selection.
+```bash
+bash Termux_PostInstall_automaton.sh [options]
+# or one-liner
+bash <(curl -fsSL https://raw.githubusercontent.com/fam007e/fun007/main/system-admin/termux-setup/Termux_PostInstall_automaton.sh)
+```
 
-2. **GitHub SSH Key Setup:**
-   - Enter your GitHub email.
-   - Choose your preferred SSH key type.
-   - Optionally set a passphrase for added security.
+| Option | Effect |
+| :-- | :-- |
+| `--yes`, `-y` | Accept defaults for every prompt (unattended). Skips GitHub key verification and clones over HTTPS. |
+| `--no-fonts` | Skip the Nerd Font download. Fonts bundled in the repo are still installed. |
+| `--no-java` | Skip OpenJDK. |
+| `--no-ssh` | Skip SSH key setup; the repo is cloned over HTTPS. |
+| `-h`, `--help` | Show help. |
 
-3. **Dependency Installation:**
-   - The script will automatically install necessary packages and clone relevant repositories.
+## Phases
 
-4. **Font Management:**
-   - Choose the fonts you want to install from the list.
-   - Select a font to use as the default for Termux.
-
-5. **Final Customizations:**
-   - The script will copy configuration files and set up the environment as per your preferences.
-
-## Customization
-
-You can modify the script to suit your specific needs, such as changing the list of fonts, dependencies, or configuration files.
+1. **System**: non-interactive `pkg` update and upgrade (keeps existing config files), core tools, `root-repo`, `x11-repo`, `tur-repo`.
+2. **Identity**: sets the git name and email, creates an Ed25519 key (optional passphrase) and adds a `github.com` block to `~/.ssh/config`. The public key is copied to the clipboard when Termux:API works, and always printed. Access is verified with `ssh -T git@github.com`.
+3. **Repository**: clones fun007 to `~/dev/fun007`, over SSH if verified, otherwise HTTPS (switched to SSH later when it works).
+4. **Tools**: bat, eza, fastfetch, starship, fzf, neovim, tmux, fd, ripgrep, zoxide, Python (requests, beautifulsoup4, cython), OpenJDK 25 (falls back to 21), `android-tools` (adb/fastboot). A failed optional package is reported at the end instead of aborting.
+5. **Configs**: `.bashrc`, starship, fastfetch, `.nanorc` (paths rewritten for Termux), kickstart.nvim (only if `~/.config/nvim` is absent).
+6. **Fonts**: Nerd Fonts from the latest release (short fallback list if GitHub is unreachable), plus fonts bundled in `dotfiles/patched-fonts/`. You choose which font becomes the Termux font; bundled fonts are the default.
+7. **Theme**: pick a colour scheme from `colors/` (`0` = fun007 default, `k` = keep current).
 
 ## Requirements
 
-- Termux and its API app installed on your Android device.
+- Termux from F-Droid or GitHub (not the Play Store build).
+- Optional: the **Termux:API** app, installed from the same source as Termux, for clipboard access. Without it the script prints the key instead of copying it.
+
+## Troubleshooting
+
+- `unix_listener ... agent/...: No such file or directory`: OpenSSH 10.1+ keeps agent sockets in `~/.ssh/agent/`. The script creates that directory. To fix by hand: `mkdir -p ~/.ssh/agent && chmod 700 ~/.ssh/agent`.
+- `Can't open display` from `xclip`: Termux has no X display. Use `termux-clipboard-set` / `termux-clipboard-get`.
+- Package install failures: run `termux-change-repo`, then re-run the script.
+
+See `../dotfiles/git_conf_auto.sh` for the standalone git/SSH setup used on Arch and other systems.
 
 ## License
 
-This script is provided as-is, without any warranty. Feel free to modify and distribute it according to your needs. See the [LICENSE](../LICENSE) file for more information.
+Provided as-is, without warranty. See [LICENSE](../../LICENSE).

@@ -22,7 +22,7 @@ fun007/
 | Tool                                             | Description                                                                                                                                                                                                          |
 | :----------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [**arch-install**](system-admin/arch-install/)   | Modular Arch Linux installer focusing on **LUKS-on-Btrfs** with Timeshift subvolume mapping. Features hardware-aware GPU driver injection and an automated handover to the `fun007` bootstrap.                         |
-| [**termux-setup**](system-admin/termux-setup/)   | Advanced Android/Termux automation. Features dynamic Nerd Font fetching via GitHub API, SSH/GitHub identity provisioning, and automated synchronization with the core `fun007` dotfiles.                            |
+| [**termux-setup**](system-admin/termux-setup/)   | Advanced Android/Termux automation. Idempotent and unattended-capable (`--yes`). Features Nerd Font fetching from GitHub releases plus bundled patched fonts, SSH/GitHub identity provisioning with HTTPS clone fallback, and synchronization with the core `fun007` dotfiles.                            |
 | [**dotfiles**](system-admin/dotfiles/)           | The "Source of Truth" for system configurations. Modular **Bash** and **Zsh** setups optimized for both Desktop and Termux, featuring safe directory navigation and extensive tool aliasing.                          |
 | [**mtu-optimizer**](system-admin/mtu-optimizer/) | Network utility to calculate and apply the optimal Maximum Transmission Unit (MTU) size to prevent packet fragmentation and improve throughput.                                                                      |
 | [**iso-verifier**](system-admin/iso-verifier/)   | Security script to verify the integrity of ISO images against checksums, ensuring safe OS installations.                                                                                                             |
@@ -52,7 +52,7 @@ The defining feature of this repository is its **Ecosystem Integration**.
 
 1.  **Installation**: Run either the `arch-install` or `termux-setup` scripts.
 2.  **Handover**: These scripts automatically clone this repository (`fun007`) into your new environment.
-3.  **Bootstrap**: The installers delegate final package and shell configuration to `system-admin/dotfiles/zsh/zshrc_pkg_prep.sh`.
+3.  **Bootstrap**: On Arch, the installers delegate final package and shell configuration to `system-admin/dotfiles/zsh/zshrc_pkg_prep.sh`. On Termux, the automaton installs packages itself and deploys the Bash config (`dotfiles/termux/bashrc_SAFE_TMX`).
 
 This ensures that whether you are on an Arch Linux workstation or an Android device, your environment is **identical, up-to-date, and synchronized.**
 
@@ -68,8 +68,11 @@ bash zshrc_pkg_prep.sh
 ```bash
 # Bootstrap a fresh Termux environment
 curl -LO https://raw.githubusercontent.com/fam007e/fun007/main/system-admin/termux-setup/Termux_PostInstall_automaton.sh
-bash Termux_PostInstall_automaton.sh
+bash Termux_PostInstall_automaton.sh          # interactive
+bash Termux_PostInstall_automaton.sh --yes    # unattended defaults
 ```
+
+Git identity and a GitHub SSH key on any Linux/Termux/macOS machine: `system-admin/dotfiles/git_conf_auto.sh`.
 
 ## 📄 License
 
