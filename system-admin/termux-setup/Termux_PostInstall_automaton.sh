@@ -214,7 +214,7 @@ phase1_bootstrap() {
         unzip jq less ncurses-utils coreutils findutils grep sed gawk diffutils
 
     # termux-api (CLI) is useful even if the Termux:API app is missing.
-    install_optional termux-api fontconfig fontconfig-utils
+    install_optional termux-api fontconfig fontconfig-utils mandoc
 
     log "Enabling extra repositories (root, x11, tur)..."
     install_optional root-repo x11-repo tur-repo
