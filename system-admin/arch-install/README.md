@@ -69,9 +69,9 @@ The `config.json` produced by the wizard includes:
 ## Post-Installation
 
 Once the system reboots:
-1.  **Shell**: Your Zsh environment (`~/.zshrc`, `~/.zprofile`, `~/.config/zsh`) will be ready with the `fun007` prompt, custom `line-finish` transient prompt hook, and terminal configs (`tmux`, `alacritty`, `ghostty`, `kitty`).
+1.  **Shell & Configs**: Both modular **Zsh** (`~/.zshrc`, `~/.zprofile`, `~/.config/zsh`) and modular **Bash** (`~/.bashrc`, `~/.config/bash`) are deployed via `deploy_dotfiles.sh`, with `zsh` set as the default shell, the `illusi0n_mod` prompt + custom `line-finish` transient hook, matching `starship.toml`, and terminal configs (`tmux`, `alacritty`, `ghostty`, `kitty`). Secrets live in untracked `local.zsh` / `local.bash` (`chmod 600`).
 2.  **Snapshots**: Timeshift is pre-installed. Run `sudo timeshift --list` to verify.
-3.  **Packages**: The system will have all essential CLI tools (`eza`, `bat`, `fzf`, `zoxide`, `tmux`, `gnupg`, `poppler`, `jq`) pre-configured via the `zshrc_pkg_prep.sh` routine.
+3.  **Packages**: Essential CLI tools and terminals (`eza`, `bat`, `fzf`, `zoxide`, `tmux`, `gnupg`, `poppler`, `jq`, `ghostty`, `starship`, `oh-my-posh`, `alacritty`, `kitty`, `fastfetch`) are pre-installed via `zshrc_pkg_prep.sh`.
 
 ## Support & Troubleshooting
 If the installation fails during the **Chroot Phase**, check the logs in the live environment's `/tmp/` directory. The most common failures are network timeouts during the AUR build phase of the `fun007` handover.

@@ -37,7 +37,7 @@ const zshPhases = [
   {
     title: "Bulk Dependency Management",
     description: "Mass installation of 35+ core productivity tools.",
-    details: ["Zoxide, Eza, Bat, Fzf, Tmux, GnuPG, Poppler integration"]
+    details: ["Zoxide, Eza, Bat, Fzf, Tmux, GnuPG, Poppler, Ghostty, Starship integration"]
   },
   {
     title: "Version & Plugin Managers",
@@ -47,7 +47,7 @@ const zshPhases = [
   {
     title: "Full Dotfiles Deployment",
     description: "deploy_dotfiles.sh symlinks the entire config set into $HOME.",
-    details: ["Links ~/.zshrc, ~/.zprofile, ~/.config/zsh, tmux, alacritty, ghostty, and more", "Idempotent, backs up existing files, --dry-run support", "Seeds local.zsh (chmod 600) for secrets & per-machine overrides"]
+    details: ["Links ~/.zshrc, ~/.zprofile, ~/.config/zsh, ~/.bashrc, ~/.config/bash, tmux, alacritty, ghostty, and more", "Idempotent, backs up existing files, --dry-run support", "Seeds local.zsh & local.bash (chmod 600) for secrets & per-machine overrides"]
   }
 ];
 
@@ -55,7 +55,7 @@ const termuxPhases = [
   {
     title: "Environment Initialization",
     description: "Setting up storage access and core package managers.",
-    details: ["Non-interactive pkg/apt upgrade", "root, x11 and tur repositories"]
+    details: ["Non-interactive pkg/apt upgrade", "root, x11 and tur repositories", "Early mandoc, fontconfig, and termux-api install"]
   },
   {
     title: "Toolchain Deployment",

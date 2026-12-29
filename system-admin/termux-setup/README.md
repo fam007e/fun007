@@ -20,11 +20,11 @@ bash <(curl -fsSL https://raw.githubusercontent.com/fam007e/fun007/main/system-a
 
 ## Phases
 
-1. **System**: non-interactive `pkg` update and upgrade (keeps existing config files), core tools, `root-repo`, `x11-repo`, `tur-repo`.
+1. **System**: non-interactive `pkg` update and upgrade (keeps existing config files), core tools, optional utilities including `mandoc`, `termux-api`, `fontconfig`, and extra repos (`root-repo`, `x11-repo`, `tur-repo`).
 2. **Identity**: sets the git name and email, creates an Ed25519 key (optional passphrase) and adds a `github.com` block to `~/.ssh/config`. The public key is copied to the clipboard when Termux:API works, and always printed. Access is verified with `ssh -T git@github.com`.
 3. **Repository**: clones fun007 to `~/dev/fun007`, over SSH if verified, otherwise HTTPS (switched to SSH later when it works).
 4. **Tools**: bat, eza, fastfetch, starship, fzf, neovim, tmux, fd, ripgrep, zoxide, Python (requests, beautifulsoup4, cython), OpenJDK 25 (falls back to 21), `android-tools` (adb/fastboot). A failed optional package is reported at the end instead of aborting.
-5. **Configs**: `.bashrc`, starship, fastfetch, `.nanorc` (paths rewritten for Termux), kickstart.nvim (only if `~/.config/nvim` is absent).
+5. **Configs**: modular Bash (`~/.bashrc`, `~/.config/bash/*.bash`, plus `local.bash` template with `chmod 600`), `starship.toml` (matching `illusi0n_mod`), `tmux.conf` (`~/.config/tmux/tmux.conf`), `fastfetch`, `.nanorc` (paths rewritten for Termux), and `kickstart.nvim` (only if `~/.config/nvim` is absent).
 6. **Fonts**: Nerd Fonts from the latest release (short fallback list if GitHub is unreachable), plus fonts bundled in `dotfiles/patched-fonts/`. You choose which font becomes the Termux font; bundled fonts are the default.
 7. **Theme**: pick a colour scheme from `colors/` (`0` = fun007 default, `k` = keep current).
 
