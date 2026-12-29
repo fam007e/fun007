@@ -459,6 +459,7 @@ phase5_deploy_configs() {
 
     install_file "$DOT_DIR/termux/bashrc_SAFE_TMX" "$HOME/.bashrc"
     install_file "$DOT_DIR/starship.toml" "$HOME/.config/starship.toml"
+    install_file "$DOT_DIR/tmux.conf" "$HOME/.config/tmux/tmux.conf"
     install_file "$DOT_DIR/fastfetch/ff_SAFE_config.jsonc" "$HOME/.config/fastfetch/config.jsonc"
     install_file "$DOT_DIR/fastfetch/ascii.txt" "$HOME/.config/fastfetch/ascii.txt"
 

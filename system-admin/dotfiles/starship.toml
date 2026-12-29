@@ -18,6 +18,7 @@ format = "[$symbol ]($style)"
 style = "#CCFFF7"
 
 [os.symbols]
+Android = ""
 Arch = ""
 Artix = ""
 Debian = ""

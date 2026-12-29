@@ -85,7 +85,7 @@ PACMAN_PACKAGES=(
     p7zip unrar qbittorrent xdotool libnotify
     jdk21-openjdk android-tools
     bind lsb-release mlocate openssl strace colordiff 
-    nano go rust alacritty kitty clamav
+    nano go rust alacritty kitty ghostty starship clamav
 )
 
 AUR_PACKAGES=(
