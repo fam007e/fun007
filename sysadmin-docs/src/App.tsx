@@ -36,8 +36,8 @@ const zshPhases = [
   },
   {
     title: "Bulk Dependency Management",
-    description: "Mass installation of 30+ core productivity tools.",
-    details: ["Zoxide, Eza, Bat, Fzf integration"]
+    description: "Mass installation of 35+ core productivity tools.",
+    details: ["Zoxide, Eza, Bat, Fzf, Tmux, GnuPG, Poppler integration"]
   },
   {
     title: "Version & Plugin Managers",
@@ -47,7 +47,7 @@ const zshPhases = [
   {
     title: "Full Dotfiles Deployment",
     description: "deploy_dotfiles.sh symlinks the entire config set into $HOME.",
-    details: ["Idempotent, backs up existing files, --dry-run support", "Seeds local.zsh (chmod 600) for secrets & per-machine overrides"]
+    details: ["Links ~/.zshrc, ~/.zprofile, ~/.config/zsh, tmux, alacritty, ghostty, and more", "Idempotent, backs up existing files, --dry-run support", "Seeds local.zsh (chmod 600) for secrets & per-machine overrides"]
   }
 ];
 
@@ -286,7 +286,7 @@ ssh-keygen -t ed25519 -a 100 -f ~/.ssh/id_ed25519`}
                 <Zap className="text-cyan" />
                 <h4>Zsh & Shell Logic</h4>
               </div>
-              <p>Modular shell: a thin ~/.zshrc loader sources ordered modules from ~/.config/zsh — env, plugins, aliases, functions, ISO verification, anime tooling, prompt. Secrets and per-machine overrides live in an untracked local.zsh.</p>
+              <p>Modular shell: a thin ~/.zshrc loader sources ordered modules from ~/.config/zsh — env, plugins, options, aliases, functions, ISO verification, anime/book tooling, prompt. Secrets and per-machine overrides live in an untracked local.zsh.</p>
               <CodeBlock
                 filename="~/.zshrc → ~/.config/zsh/*.zsh"
                 language="bash"
@@ -294,13 +294,16 @@ ssh-keygen -t ed25519 -a 100 -f ~/.ssh/id_ed25519`}
 ZSH_MOD_DIR="\${ZSH_MOD_DIR:-\$HOME/.config/zsh}"
 
 _zsh_modules=(
-    env.zsh                  # PATH, exports, EDITOR, SDK vars
+    env.zsh                  # PATH, exports, EDITOR, SDK vars, LIBGEN_*
     local.zsh:optional       # untracked: secrets + per-machine overrides
     plugins.zsh              # zinit, plugins, compinit
+    options.zsh              # history, completion styling, fzf/zoxide, keybindings
     aliases.zsh functions-files.zsh functions-system.zsh
     iso-verify.zsh           # ISO checker: SHA-256 / BLAKE2 / GPG
     functions-dev.zsh anime.zsh pawchive.zsh
-    prompt.zsh               # fastfetch, oh-my-posh, conda (keep last)
+    libgen.zsh               # lg: fzf browser for libgen.li
+    mdbooks.zsh              # mdbooks (mdb): fzf browser & reader
+    prompt.zsh               # fastfetch, oh-my-posh + custom transient hook (keep last)
 )
 
 for _m in $_zsh_modules; do source "$ZSH_MOD_DIR/\$_m"; done`}

@@ -69,9 +69,9 @@ The `config.json` produced by the wizard includes:
 ## Post-Installation
 
 Once the system reboots:
-1.  **Shell**: Your Zsh environment will be ready with the `fun007` prompt.
+1.  **Shell**: Your Zsh environment (`~/.zshrc`, `~/.zprofile`, `~/.config/zsh`) will be ready with the `fun007` prompt, custom `line-finish` transient prompt hook, and terminal configs (`tmux`, `alacritty`, `ghostty`, `kitty`).
 2.  **Snapshots**: Timeshift is pre-installed. Run `sudo timeshift --list` to verify.
-3.  **Packages**: The system will have all essential CLI tools (eza, bat, fzf, zoxide) pre-configured via the `zshrc_pkg_prep.sh` routine.
+3.  **Packages**: The system will have all essential CLI tools (`eza`, `bat`, `fzf`, `zoxide`, `tmux`, `gnupg`, `poppler`, `jq`) pre-configured via the `zshrc_pkg_prep.sh` routine.
 
 ## Support & Troubleshooting
 If the installation fails during the **Chroot Phase**, check the logs in the live environment's `/tmp/` directory. The most common failures are network timeouts during the AUR build phase of the `fun007` handover.

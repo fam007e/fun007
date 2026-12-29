@@ -6,7 +6,6 @@ working_directory = "None"
 # Import theme and keybindings
 import = [ 
   "~/.config/alacritty/active-theme.toml",
-  "~/.config/alacritty/active-theme.toml",
   "~/.config/alacritty/keybinds.toml"
 ]
 
@@ -50,27 +49,27 @@ TERM = "xterm-256color"
 
 # Font configuration
 [font]
-size = 8.0 
+size = 9.0 
 builtin_box_drawing = true
 
 # Normal font
 [font.normal]
-family = "FiraCode Nerd Font"
+family = "IosevkaTerm Nerd Font DWM"
 style = "Regular"
 
 # Bold font
 [font.bold]
-family = "FiraCode Nerd Font"
+family = "IosevkaTerm Nerd Font DWM"
 style = "Bold"
 
 # Italic font  
 [font.italic]
-family = "FiraCode Nerd Font"
+family = "IosevkaTerm Nerd Font DWM"
 style = "Italic"
 
 # Bold italic font
 [font.bold_italic]
-family = "FiraCode Nerd Font"
+family = "IosevkaTerm Nerd Font DWM"
 style = "Bold Italic"
 
 # Font offset for fine-tuning

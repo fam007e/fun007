@@ -3,11 +3,11 @@
 
 [colors.primary]
 background = '#0d0d0d'
-foreground = '#e9e2e5'
+foreground = '#e9e6e2'
 
 [colors.cursor]
 text   = '#0d0d0d'
-cursor = '#ce4b84'
+cursor = '#c09459'
 
 [colors.normal]
 black   = '#171717'

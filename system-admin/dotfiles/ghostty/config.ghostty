@@ -28,4 +28,4 @@ term = xterm-256color
 
 # Shell integration - fixed
 shell-integration = detect
-theme = Nord
+theme = dwm-dynamic
