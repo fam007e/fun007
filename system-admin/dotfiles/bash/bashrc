@@ -14,9 +14,11 @@ _bash_modules=(
     local.bash:optional      # untracked: secrets + per-machine overrides
     options.bash             # completion, history, shopt, readline, fzf, zoxide
     aliases.bash             # aliases (eza/bat/diff/clipboard with safe fallbacks)
-    functions-files.bash     # extract, up, cpg, mvg, mkdirg
-    functions-system.bash    # distribution, ver, whatsmyip, apacheconfig
-    functions-dev.bash       # gcom, lazyg, passwdGEN
+    functions-files.bash     # extract, mkcryptgz, ungpgextract, ftext, cpp, up, cpg, mvg, mkdirg, trim
+    functions-system.bash    # ff-upd, httpsmirrors, install_date, distribution, ver, whatsmyip, DNS, web configs
+    iso-verify.bash          # iso_verify: SHA-256 / BLAKE2 / GPG ISO checker
+    functions-dev.bash       # gcom, lazyg, passwdGEN, dwn_iso, flashiso
+    zsh-tools.bash           # thin wrappers for anime, pawchive, lg/libgen, mdbooks/mdb (delegates to zsh)
     prompt.bash              # fastfetch, starship, conda (keep last)
 )
 
