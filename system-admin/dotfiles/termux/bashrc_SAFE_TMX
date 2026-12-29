@@ -78,11 +78,21 @@ lazyg() { git add . && git commit -m "$1" && git push; }
 # --- Section 6: Module - File Utilities ---
 alias cp='cp -iv'
 alias mv='mv -iv'
-alias rm='trash -v' 
+if command -v trash >/dev/null 2>&1; then
+    alias rm='trash -v'
+else
+    alias rm='rm -iv'
+fi
 alias mkdir='mkdir -p -v'
-alias ls='ls -aFh --color=always'
-alias ll='ls -alhF'
-alias tree='tree -CAhF --dirsfirst'
+if command -v eza >/dev/null 2>&1; then
+    alias ls='eza --color=auto --icons'
+    alias ll='eza -alh --icons'
+    alias tree='eza --tree --icons'
+else
+    alias ls='ls -aFh --color=always'
+    alias ll='ls -alhF'
+    alias tree='tree -CAhF --dirsfirst'
+fi
 alias c='clear'
 alias x='exit'
 

@@ -1,0 +1,8 @@
+# local.bash : machine-specific and secret values. Loaded right after env.bash.
+# deploy_dotfiles.sh / Termux setup copies this to local.bash (chmod 600);
+# local.bash is gitignored.
+
+# FUN007_DIR="$HOME/dev/fun007"
+# ISO_DIR="$HOME/ISO"
+# LIBGEN_HOST="https://libgen.li"
+# LIBGEN_FMT="pdf"

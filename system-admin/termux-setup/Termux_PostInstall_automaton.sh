@@ -457,7 +457,17 @@ EOF
 phase5_deploy_configs() {
     banner "Phase 5: Deploying configuration files"
 
-    install_file "$DOT_DIR/termux/bashrc_SAFE_TMX" "$HOME/.bashrc"
+    install_file "$DOT_DIR/bash/bashrc" "$HOME/.bashrc"
+    mkdir -p "$HOME/.config/bash"
+    for f in "$DOT_DIR/bash/"*.bash; do
+        [[ -f "$f" ]] || continue
+        install_file "$f" "$HOME/.config/bash/$(basename "$f")"
+    done
+    if [[ ! -e "$HOME/.config/bash/local.bash" && -f "$DOT_DIR/bash/local.bash.example" ]]; then
+        cp "$DOT_DIR/bash/local.bash.example" "$HOME/.config/bash/local.bash"
+        chmod 600 "$HOME/.config/bash/local.bash"
+        log "Created ~/.config/bash/local.bash from template (chmod 600)"
+    fi
     install_file "$DOT_DIR/starship.toml" "$HOME/.config/starship.toml"
     install_file "$DOT_DIR/tmux.conf" "$HOME/.config/tmux/tmux.conf"
     install_file "$DOT_DIR/fastfetch/ff_SAFE_config.jsonc" "$HOME/.config/fastfetch/config.jsonc"

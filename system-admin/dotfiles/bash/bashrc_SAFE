@@ -104,7 +104,11 @@ apacheconfig() {
 # --- Section 6: Module - File Utilities ---
 alias cp='cp -iv --reflink=auto'
 alias mv='mv -iv'
-alias rm='trash -v'
+if command -v trash >/dev/null 2>&1; then
+    alias rm='trash -v'
+else
+    alias rm='rm -iv'
+fi
 alias mkdir='mkdir -p -v'
 alias ls='eza --color=always --icons'
 alias ll='eza -alh --icons'
@@ -127,4 +131,4 @@ mkdirg() { mkdir -p "$1" && cd "$1"; }
 
 # --- Section 7: Initializations ---
 [[ -x "$(command -v starship)" ]] && eval "$(starship init bash)"
-[[ -x "$(command -v zoxide)" ]] && eval "$(zoxide init bash)"
+[[ -x "$(command -v zoxide)" ]] && eval "$(zoxide init --cmd cd bash)"

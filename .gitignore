@@ -55,7 +55,8 @@ sysadmin-docs/dist/
 # Installer config — contains plaintext passwords (generate_config.sh)
 system-admin/arch-install/config.json
 
-# Zsh module: machine-specific secrets + per-machine overrides
+# Zsh & Bash modules: machine-specific secrets + per-machine overrides
 system-admin/dotfiles/zsh/local.zsh
+system-admin/dotfiles/bash/local.bash
 system-admin/dotfiles/qBittorrent/qBittorrent-data.conf
 system-admin/dotfiles/vifm/vifminfo.json

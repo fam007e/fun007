@@ -86,16 +86,17 @@ log "Deploying fun007 dotfiles from: $DOT"
 $DRY_RUN && log "DRY RUN — no changes will be made"
 
 # --- 1. Top-level home files --------------------------------------------------
-# The thin zsh loader; all real config lives in the zsh module dir below.
+# The thin shell loaders; all real config lives in the module dirs below.
 link "$DOT/zsh/zshrc"         "$HOME/.zshrc"        file
 link "$DOT/zsh/.zprofile"     "$HOME/.zprofile"     file
+link "$DOT/bash/bashrc"       "$HOME/.bashrc"       file
 link "$DOT/nanorc_SAFE"       "$HOME/.nanorc"       file
 
 # --- 2. XDG config: whole-directory links (repo dir == live dir) --------------
 # zsh module dir: the loader above sources $ZSH_MOD_DIR/*.zsh from here.
 # NOTE: local.zsh (secrets, gitignored) is created inside the linked dir by you.
 # NOTE: dwm & quickshell are NOT here — they live in the fam007e/DWM repo (§5b).
-for name in zsh kitty alacritty rofi fastfetch gtk-3.0 gtk-4.0 picom zed \
+for name in zsh bash kitty alacritty rofi fastfetch gtk-3.0 gtk-4.0 picom zed \
             mpv ghostty fish flameshot qBittorrent vifm khal thefuck \
             Thunar qt5ct qt6ct xsettingsd \
             xdg-desktop-portal autostart environment.d systemd nwg-look; do
@@ -123,17 +124,26 @@ if [[ -d "$DOT/patched-fonts" ]]; then
     if ! $DRY_RUN && command -v fc-cache >/dev/null 2>&1; then fc-cache -f "$HOME/.local/share/fonts" || true; fi
 fi
 
-# --- 5. First-run secrets template (zsh local.zsh) -----------------------------
-# ~/.config/zsh is a symlink into the repo; local.zsh lives there, is
-# gitignored, and must never be regenerated on an existing machine.
+# --- 5. First-run secrets templates (zsh local.zsh & bash local.bash) ----------
+# ~/.config/zsh and ~/.config/bash are symlinks into the repo; local.* live
+# there, are gitignored, and must never be regenerated on an existing machine.
 if $DRY_RUN; then
-    echo "  [dry-run] ensure local.zsh exists (skip if present)"
-elif [[ ! -e "$HOME/.config/zsh/local.zsh" ]]; then
-    cp "$DOT/zsh/local.zsh.example" "$HOME/.config/zsh/local.zsh"
-    chmod 600 "$HOME/.config/zsh/local.zsh"
-    log "created local.zsh from template (chmod 600) — add secrets/overrides there"
+    echo "  [dry-run] ensure local.zsh and local.bash exist (skip if present)"
 else
-    log "ok  (present): local.zsh (kept as-is)"
+    if [[ ! -e "$HOME/.config/zsh/local.zsh" ]]; then
+        cp "$DOT/zsh/local.zsh.example" "$HOME/.config/zsh/local.zsh"
+        chmod 600 "$HOME/.config/zsh/local.zsh"
+        log "created local.zsh from template (chmod 600) — add secrets/overrides there"
+    else
+        log "ok  (present): local.zsh (kept as-is)"
+    fi
+    if [[ ! -e "$HOME/.config/bash/local.bash" ]]; then
+        cp "$DOT/bash/local.bash.example" "$HOME/.config/bash/local.bash"
+        chmod 600 "$HOME/.config/bash/local.bash"
+        log "created local.bash from template (chmod 600) — add secrets/overrides there"
+    else
+        log "ok  (present): local.bash (kept as-is)"
+    fi
 fi
 
 # --- 5b. dwm + quickshell (upstream: fam007e/DWM repo) --------------------------

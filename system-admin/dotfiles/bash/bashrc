@@ -1,0 +1,32 @@
+# ~/.bashrc : thin loader. All real config lives in $BASH_MOD_DIR.
+# Order matters: env -> local -> options -> aliases -> functions -> prompt.
+# Comment out any line to disable that module. Suffix ":optional" = no warning if absent.
+#
+# Modules are sourced from a top-level loop on purpose, NOT from a helper function,
+# so variables and exports remain at shell scope.
+
+[[ $- != *i* ]] && return
+
+BASH_MOD_DIR="${BASH_MOD_DIR:-$HOME/.config/bash}"
+
+_bash_modules=(
+    env.bash                 # PATH, exports, EDITOR, overridable locations
+    local.bash:optional      # untracked: secrets + per-machine overrides
+    options.bash             # completion, history, shopt, readline, fzf, zoxide
+    aliases.bash             # aliases (eza/bat/diff/clipboard with safe fallbacks)
+    functions-files.bash     # extract, up, cpg, mvg, mkdirg
+    functions-system.bash    # distribution, ver, whatsmyip, apacheconfig
+    functions-dev.bash       # gcom, lazyg, passwdGEN
+    prompt.bash              # fastfetch, starship, conda (keep last)
+)
+
+for _m in "${_bash_modules[@]}"; do
+    _f="$BASH_MOD_DIR/${_m%:optional}"
+    if [[ -r $_f ]]; then
+        # shellcheck source=/dev/null
+        source "$_f"
+    elif [[ $_m != *:optional ]]; then
+        printf 'bashrc: missing module: %s\n' "$_f" >&2
+    fi
+done
+unset _bash_modules _m _f
