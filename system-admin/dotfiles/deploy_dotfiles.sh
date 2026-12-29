@@ -88,6 +88,7 @@ $DRY_RUN && log "DRY RUN — no changes will be made"
 # --- 1. Top-level home files --------------------------------------------------
 # The thin zsh loader; all real config lives in the zsh module dir below.
 link "$DOT/zsh/zshrc"         "$HOME/.zshrc"        file
+link "$DOT/zsh/.zprofile"     "$HOME/.zprofile"     file
 link "$DOT/nanorc_SAFE"       "$HOME/.nanorc"       file
 
 # --- 2. XDG config: whole-directory links (repo dir == live dir) --------------

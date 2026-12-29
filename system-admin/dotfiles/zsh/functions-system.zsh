@@ -215,6 +215,6 @@ cloudflare_dns() {
 
 # Function to switch to Quad9 DNS
 quad9_dns() {
-    printf "nameserver 2620:fe::11\nnameserver 2620:fe::fe:11\nnameserver 9.9.9.11\nnameserver 149.112.112.11\n" | sudo tee /etc/resolv.conf > /dev/null
+    printf "nameserver 2620:fe::fe\nnameserver 2620:fe::9\nnameserver 9.9.9.9\nnameserver 149.112.112.112\n" | sudo tee /etc/resolv.conf > /dev/null
     printf "Switched to Quad9 DNS\n"
 }

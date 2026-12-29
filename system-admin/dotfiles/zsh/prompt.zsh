@@ -13,6 +13,15 @@ if (( $+commands[oh-my-posh] )); then
         eval "$(oh-my-posh init zsh)"
     fi
     unset _omp_cfg
+
+    # Custom transient prompt via line-finish hook (replaces oh-my-posh's transient_prompt wrapper)
+    autoload -Uz add-zle-hook-widget
+    _my_transient() {
+        PROMPT='%F{#CCFFF7}❯ %f'
+        RPROMPT=''
+        zle reset-prompt
+    }
+    add-zle-hook-widget line-finish _my_transient
 else
     print -u2 "prompt: oh-my-posh not found in PATH"
 fi

@@ -79,8 +79,8 @@ fi
 info "Phase 3: Installing packages via $AUR_HELPER..."
 
 PACMAN_PACKAGES=(
-    zsh curl wget jq cmake ninja neovim xclip fzf zoxide bat eza 
-    python python-pip thefuck tldr unzip tar gzip 
+    zsh curl wget jq cmake ninja neovim xclip fzf zoxide bat eza tmux
+    python python-pip thefuck tldr unzip tar gzip gnupg poppler
     net-tools ripgrep fd zsh-completions zsh-autosuggestions 
     p7zip unrar qbittorrent xdotool libnotify
     jdk21-openjdk android-tools

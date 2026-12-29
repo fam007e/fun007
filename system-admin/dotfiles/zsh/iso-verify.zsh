@@ -2,13 +2,14 @@
 # Usage: iso_verify <iso-file>      (called automatically by dwn_iso)
 # zsh function: no subprocess, no `exit` (uses return), non-zero return code on any failure.
 
-# Pinned signing-key fingerprints. The GPG check only passes if the signature
-# was made by this exact key, so it does not matter where the key was fetched from.
-# Verify these against the projects' own sites before relying on them:
-#   Arch:  https://archlinux.org/download/   (Pierre Schmitz)
+# Pinned signing-key fingerprints (primary keys). The GPG check passes only if the
+# signature resolves to this exact primary key, so it does not matter where the key
+# file was fetched from. Verify both against the projects' own sites:
+#   Arch:  https://archlinux.org/download/              (Pierre Schmitz)
 #   Tails: https://tails.net/doc/about/openpgp_keys/
-typeset -gr _ISOV_ARCH_FPR=3E80CA1A8B89F69CBA57D98A76A5EF9054449A5C
-typeset -gr _ISOV_TAILS_FPR=A490D0F4D311A4153E2BB7CADBB802B258ACD84F
+# The guards make re-sourcing this file (e.g. `source ~/.zshrc`) safe.
+(( $+_ISOV_ARCH_FPR ))  || typeset -gr _ISOV_ARCH_FPR=3E80CA1A8B89F69CBA57D98A76A5EF9054449A5C
+(( $+_ISOV_TAILS_FPR )) || typeset -gr _ISOV_TAILS_FPR=A490D0F4D311A4153E2BB7CADBB802B258ACD84F
 
 # _isov_path <dir> <input> : bare names are resolved relative to <dir>
 _isov_path() {
@@ -33,13 +34,19 @@ _isov_checksum() {
     file=$(_isov_path "$dir" "$input")
     _isov_need_file "$file" || return 1
     file=${file:A}
-    # subshell + builtin cd: leaves the caller's directory alone and bypasses any `cd` wrapper
+    # subshell + builtin cd: leaves the caller's directory alone and bypasses any `cd` wrapper.
+    # --ignore-missing: the sums file lists other files; fails (non-zero) if the ISO is not in it.
     ( builtin cd "$dir" && $tool -c "$file" --ignore-missing )
 }
 
 # _isov_signature <iso>
 _isov_signature() {
     local iso=$1 dir=${1:h} base=${1:t} input sig expected="" status_out gpg_rc
+    local ln good=0 pinned=0
+    local -a fields
+
+    (( $+commands[gpg] )) || { print -u2 "gpg not found in PATH."; return 1 }
+
     read -r "input?Enter the signature file [default: ${base}.sig]: "
     [[ -z $input ]] && input=${base}.sig
     sig=$(_isov_path "$dir" "$input")
@@ -47,8 +54,9 @@ _isov_signature() {
 
     if [[ $base == *tails* ]]; then
         expected=$_ISOV_TAILS_FPR
+        # standalone use (without dwn_iso): import the key file if the key is missing
         if ! gpg --list-keys "$expected" &>/dev/null; then
-            print "Tails ISO detected - importing signing key..."
+            print "Tails signing key not in keyring - importing..."
             [[ -f $dir/tails-signing.key ]] && gpg --import "$dir/tails-signing.key"
         fi
     elif [[ $base == *archlinux* ]]; then
@@ -57,19 +65,39 @@ _isov_signature() {
 
     print "Verifying GPG signature..."
     # human-readable output goes to stderr (shown live); machine status lines are captured
-    status_out=$(gpg --status-fd 1 --verify "$sig" "$iso")
+    status_out=$(gpg --batch --status-fd 1 --verify "$sig" "$iso")
     gpg_rc=$?
-    (( gpg_rc )) && { print -u2 "gpg --verify failed (exit $gpg_rc)."; return 1 }
 
-    if [[ -n $expected ]]; then
-        if [[ $status_out == *GOODSIG*  && $status_out == *VALIDSIG*${expected}* ]]; then
-            print "Signature is good AND made by pinned key ${expected}."
-        else
-            print -u2 "Signature is valid but NOT from the expected key ${expected}."
-            return 1
+    if (( gpg_rc )); then
+        if [[ $status_out == *NO_PUBKEY* ]]; then
+            typeset -g _ISOV_NOKEY=1
+            print -u2 "Signing key is not in the keyring. Import the project's current key and retry."
         fi
-    else
+        print -u2 "gpg --verify failed (exit $gpg_rc)."
+        return 1
+    fi
+
+    # GOODSIG excludes bad, expired-key (EXPKEYSIG) and revoked-key (REVKEYSIG) results.
+    # VALIDSIG's last field is the PRIMARY key fingerprint, whichever subkey signed.
+    for ln in "${(@f)status_out}"; do
+        case $ln in
+            "[GNUPG:] GOODSIG "*) good=1 ;;
+            "[GNUPG:] VALIDSIG "*)
+                fields=( ${=ln} )
+                [[ -n $expected && ${fields[-1]} == $expected ]] && pinned=1
+                ;;
+        esac
+    done
+
+    (( good )) || { print -u2 "gpg did not report a good signature."; return 1 }
+
+    if [[ -z $expected ]]; then
         print "Note: no pinned fingerprint for this ISO; only the signature itself was checked."
+    elif (( pinned )); then
+        print "Signature is good AND made by pinned key ${expected}."
+    else
+        print -u2 "Signature is valid but NOT from the expected key ${expected}."
+        return 1
     fi
 }
 
@@ -81,6 +109,7 @@ iso_verify() {
 
     local iso=$1 base=${1:t} choice line rc=0 default=4
     local -a choices
+    typeset -g _ISOV_NOKEY=0    # set to 1 when gpg reports a missing public key
     _isov_need_file "$iso" || return 1
 
     if [[ $base == *archlinux* ]]; then

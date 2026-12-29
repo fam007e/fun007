@@ -44,3 +44,8 @@ export PATH
 export EDITOR=nvim
 export VISUAL=nvim
 
+# Libgen exports
+export LIBGEN_HOST=https://libgen.li
+export LIBGEN_FMT=pdf
+
+

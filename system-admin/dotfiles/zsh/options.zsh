@@ -34,6 +34,8 @@ bindkey '^[w' kill-region
 # Common Keybindings
 bindkey "^[[H" beginning-of-line # Home key
 bindkey "^[[F" end-of-line # End key
+bindkey "^[[1~" beginning-of-line # Home key
+bindkey "^[[4~" end-of-line # End key
 bindkey "^[[P" delete-char # Del key
 bindkey "^[[A" history-beginning-search-backward # Up Arrow
 bindkey "^[[B" history-beginning-search-forward # Down Arrow

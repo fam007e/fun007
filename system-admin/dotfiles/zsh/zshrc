@@ -19,6 +19,8 @@ _zsh_modules=(
     functions-dev.zsh        # passwdGEN, git helpers, dwn_iso (uses iso_verify), flashiso
     anime.zsh                # fzf anime torrent manager (run: anime)
     pawchive.zsh             # pawchive API client + fzf browser (needs compinit: after plugins)
+    libgen.zsh               # lg: fzf browser for libgen.li (needs curl, jq, fzf)
+    mdbooks.zsh              # mdbooks (mdb): fzf browser & reader for cdn.muslimdawah.org
     prompt.zsh               # fastfetch, oh-my-posh, conda, installer-added lines (keep last)
 )
 
@@ -31,3 +33,4 @@ for _m in $_zsh_modules; do
     fi
 done
 unset _zsh_modules _m _f
+
